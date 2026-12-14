@@ -63,6 +63,8 @@
     <Compile Include="StopSelection\AI\RoadBridgeAIExt.cs" />
     <Compile Include="StopSelection\Patch\NetSegmentPatch.cs" />
     <Compile Include="StopSelection\Patch\NetToolPatch.cs" />
+    <Compile Include="StopSelection\Patch\PathManagerPatch.cs" />
+    <Compile Include="StopSelection\LegacyStopTypes.cs" />
     <Compile Include="StopSelection\Patch\TransportLineAIPatch.cs" />
     <Compile Include="StopSelection\Patch\TransportManagerPatch.cs" />
     <Compile Include="StopSelection\StopsUtil.cs" />

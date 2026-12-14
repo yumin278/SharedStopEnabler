@@ -25,7 +25,7 @@ namespace SharedStopEnabler.StopSelection
                 StopsUtil.EnableElevatedStops();
 
                 StopsUtil.InitSegments();
-                // Preserve the road asset's explicit stop types; do not invent bus platforms.
+                LegacyStopTypes.Initialize();
                 RecalculateSharedStopSegments();
 
                 Log.Info($"successful startup");

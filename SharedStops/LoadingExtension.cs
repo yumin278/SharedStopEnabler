@@ -43,6 +43,7 @@ namespace SharedStopEnabler
                     Log.Info("patching reverted");
                 }
                 else Log.Info("Harmony not found");
+                LegacyStopTypes.Restore();
                 ModCompat.foundMods.Clear();
             }
             catch (Exception e)
