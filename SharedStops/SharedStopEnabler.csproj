@@ -63,7 +63,6 @@
     <Compile Include="StopSelection\AI\RoadBridgeAIExt.cs" />
     <Compile Include="StopSelection\Patch\NetSegmentPatch.cs" />
     <Compile Include="StopSelection\Patch\NetToolPatch.cs" />
-    <Compile Include="StopSelection\Patch\PathManagerPatch.cs" />
     <Compile Include="StopSelection\Patch\TransportLineAIPatch.cs" />
     <Compile Include="StopSelection\Patch\TransportManagerPatch.cs" />
     <Compile Include="StopSelection\StopsUtil.cs" />
@@ -77,12 +76,13 @@
     <Compile Include="Util\Patcher.cs" />
   </ItemGroup>
   <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
     <PackageReference Include="CitiesHarmony.API">
       <Version>2.0.0</Version>
     </PackageReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
-  <PropertyGroup Condition=" '$(OS)' == 'Windows_NT' ">
+  <PropertyGroup Condition=" '$(OS)' == 'Windows_NT' And '$(CI)' != 'true' ">
     <PostBuildEvent>mkdir "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)"
 del "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)\$(TargetFileName)"
 xcopy /y "$(TargetPath)" "%25LOCALAPPDATA%25\Colossal Order\Cities_Skylines\Addons\Mods\$(SolutionName)"</PostBuildEvent>

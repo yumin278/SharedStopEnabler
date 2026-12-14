@@ -25,7 +25,7 @@ namespace SharedStopEnabler.StopSelection
                 StopsUtil.EnableElevatedStops();
 
                 StopsUtil.InitSegments();
-                InitStopTypes();
+                // Preserve the road asset's explicit stop types; do not invent bus platforms.
                 RecalculateSharedStopSegments();
 
                 Log.Info($"successful startup");
@@ -137,38 +137,5 @@ namespace SharedStopEnabler.StopSelection
             return false;
         }
 
-        private void InitStopTypes()
-        {
-            NetInfo[] networks = Resources.FindObjectsOfTypeAll<NetInfo>();
-
-            foreach (NetInfo segment in networks)
-            {
-                if (!segment.m_hasPedestrianLanes) continue;
-                for (int i = 1; i < segment.m_lanes.Length - 2; i++)
-                {
-                    uint index = (uint)segment.m_sortedLanes[i];
-                    if (IsValidLane(segment, (uint)i))
-                    {
-                        segment.m_lanes[index].m_stopType |= VehicleInfo.VehicleType.Car;
-                    }
-                }
-            }
-        }
-
-        private bool IsValidLane(NetInfo segment, uint laneIndex) //check left and right lanes
-        {
-            uint index = (uint)segment.m_sortedLanes[laneIndex];
-            if ((segment.m_lanes[index].m_vehicleType == VehicleInfo.VehicleType.None) && ((segment.m_lanes[index].m_stopType & VehicleInfo.VehicleType.Car) != VehicleInfo.VehicleType.Car))
-            {
-                int index1 = segment.m_sortedLanes[laneIndex + 1];
-                int index2 = segment.m_sortedLanes[laneIndex - 1];
-                if (((segment.m_lanes[index1].m_vehicleType & VehicleInfo.VehicleType.Car) != VehicleInfo.VehicleType.Car) || ((segment.m_lanes[index2].m_vehicleType & VehicleInfo.VehicleType.Car) != VehicleInfo.VehicleType.Car))
-                {
-                    return false;
-                }
-                return true;
-            }
-            return false;
-        }
     }
 }

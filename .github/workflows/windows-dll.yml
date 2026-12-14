@@ -1,0 +1,39 @@
+name: Windows DLL
+on:
+  push:
+    branches:
+      - master
+      - 'fix/**'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - uses: microsoft/setup-msbuild@v2
+      - name: Build Release
+        shell: pwsh
+        run: msbuild SharedStopEnabler.sln /restore /p:Configuration=Release /p:CI=true /m
+      - name: Stage mod files
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = 'SharedStops/bin/Release'
+          New-Item -ItemType Directory -Path dist/SharedStopEnabler -Force | Out-Null
+          foreach ($name in @('SharedStopEnabler.dll', 'CitiesHarmony.API.dll')) {
+            $source = Join-Path $out $name
+            if (!(Test-Path $source)) { throw "Missing build output: $source" }
+            Copy-Item $source dist/SharedStopEnabler/
+          }
+          Get-ChildItem dist/SharedStopEnabler | Get-FileHash -Algorithm SHA256 | Format-Table -AutoSize
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SharedStopEnabler-Windows
+          path: dist/SharedStopEnabler/
+          if-no-files-found: error
+          retention-days: 90

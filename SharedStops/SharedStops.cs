@@ -10,7 +10,7 @@ namespace SharedStopEnabler
 {
     public class SharedStops : IUserMod
     {
-        public string Name => "Shared Stop Enabler";
+        public string Name => "Shared Stop Enabler (Preserve Asset Stops)";
 
         public string Description => "Shared Public Transport Stops";
 

@@ -14,7 +14,7 @@ namespace SharedStopEnabler.StopSelection
             NetInfo[] networks = Resources.FindObjectsOfTypeAll<NetInfo>();
             foreach (var network in networks)
             {
-                if (!network.m_hasPedestrianLanes) continue;
+                if (!network.m_hasPedestrianLanes || network.m_lanes == null || network.m_sortedLanes == null || network.m_sortedLanes.Length == 0) continue;
                 RoadAI ai = network.m_netAI as RoadAI;
                 if (ai == null) continue;
                 bool hasStops = false;
@@ -34,7 +34,7 @@ namespace SharedStopEnabler.StopSelection
 
                 for (int i = 1; i < network.m_lanes.Length - 2; i++)
                 {
-                    if (network.m_lanes[network.m_sortedLanes[i]].m_laneType == NetInfo.LaneType.Pedestrian)
+                    if (network.m_lanes[network.m_sortedLanes[i]].m_stopType != VehicleInfo.VehicleType.None)
                     {
                         middleStopType = network.m_lanes[network.m_sortedLanes[i]].m_stopType;
                         break;
@@ -52,11 +52,15 @@ namespace SharedStopEnabler.StopSelection
             try
             {
                 if (info == null) return;
-                if (info.m_lanes.Length == 0 || info.m_sortedLanes.Length == 0) 
+                if (info.m_lanes == null || info.m_sortedLanes == null || info.m_lanes.Length == 0 || info.m_sortedLanes.Length == 0) 
                 {
                     Log.Error($"[SSE] custom road {info} without lanes found. Can't enable Shared Stops!");
                     return; 
                 }
+                // Custom elevated assets may already define distinct platforms.
+                // Never overwrite their explicit stop types or stop offsets.
+                if (info.m_lanes.Any(lane => lane.m_stopType != VehicleInfo.VehicleType.None)) return;
+
                 for (int i = 1; i < info.m_lanes.Length - 2; i++)
                 {
                     if (info.m_lanes[info.m_sortedLanes[i]].m_vehicleType == VehicleInfo.VehicleType.None)
